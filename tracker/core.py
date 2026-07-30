@@ -14,11 +14,11 @@ class Steps(str, Enum):
 
 @dataclass
 class UniTracker:
-    collecors: list[AbstractCollector]
+    collectors: list[AbstractCollector]
 
     def fetch_all(self):
         step = Steps.BASE_STEP
-        for collector in self.collecors:
+        for collector in self.collectors:
             step = Steps.COLLECTING_DATA
             try:
                 result = collector.collect()

@@ -4,5 +4,5 @@ class AbstractCollector(ABC):
     name: str
 
     @abstractmethod
-    def collect(*args, **kwargs) -> dict:
+    def collect(self) -> dict:
         ...
