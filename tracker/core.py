@@ -1,0 +1,32 @@
+from dataclasses import dataclass
+from tracker.base_collector import AbstractCollector
+from loguru import logger
+from tracker.storage import StorageManager
+from enum import Enum
+
+class Steps(str, Enum):
+    BASE_STEP = 'BaseStep'
+    COLLECTING_DATA = 'CollectingData'
+    STORAGE_PUTTING = 'StoragePutting'
+    YAHOOITWASGREATE = 'SuccesCollection'
+
+
+
+@dataclass
+class UniTracker:
+    collecors: list[AbstractCollector]
+
+    def fetch_all(self):
+        step = Steps.BASE_STEP
+        for collector in self.collecors:
+            step = Steps.COLLECTING_DATA
+            try:
+                result = collector.collect()
+                step = Steps.STORAGE_PUTTING
+                StorageManager.receive(collector.name, result)
+                step = Steps.YAHOOITWASGREATE
+                logger.info(f"{collector.name}:{str(step)}:*")
+                
+            except Exception as e:
+                logger.error(f"{collector.name}:{str(step)}:{e.__class__.__name__}")
+
