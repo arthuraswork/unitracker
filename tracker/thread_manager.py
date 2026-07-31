@@ -2,14 +2,16 @@ from tracker.unitrack_scheduler import UnitrackScheduler
 from dataclasses import dataclass
 from concurrent.futures import ThreadPoolExecutor
 from loguru import logger
+from datetime import datetime
 import time
+
 
 @dataclass
 class ThreadManager:
     schedulers: list[UnitrackScheduler]
 
     def run(self):
-        start_time = time.time()
+        start_time = datetime.now()
         max_workers = len(self.schedulers)
         logger.info(f"Starting {max_workers} schedulers!")
         with ThreadPoolExecutor(max_workers=max_workers) as exec:
@@ -18,6 +20,7 @@ class ThreadManager:
                 while True:
                     time.sleep(1)
             except KeyboardInterrupt:
-                logger.info(f"Stopping! uptime={time.strftime('%Y-%m-%d %H-%M-%S', time.time()-start_time)}")
+                logger.info(f"Stopping! Waiting for threads... uptime={(datetime.now()-start_time)}")
+                return
             except Exception as e:
-                logger.error(f"Exception on treads {e}")
+                logger.error(f"Exception on treads: {e}")

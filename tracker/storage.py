@@ -4,7 +4,7 @@ from loguru import logger
 import json
 
 class StorageManager:
-
+    conn = None
     @classmethod
     def receive(cls, collector_name: str, data: dict):
         SQL = """--sql 
@@ -49,3 +49,4 @@ class StorageManager:
             logger.info('Connected!')
         except Exception as e:
             logger.info(e)
+            exit(1)

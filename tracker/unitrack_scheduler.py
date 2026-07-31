@@ -29,12 +29,12 @@ class UnitrackScheduler:
 
     def do(self):
 
-        load_dotenv()
-        logger.info('ENV loaded!')
-
-        StorageManager.connect(getenv('dbname'), getenv('user'), getenv('password'))
-        StorageManager.create_schema()
-        logger.info('DB connected!')
+        if not StorageManager.conn:
+            load_dotenv()
+            logger.info('ENV loaded!')
+            StorageManager.connect(getenv('dbname'), getenv('user'), getenv('password'))
+            StorageManager.create_schema()
+            logger.info('DB connected!')
 
         unitrack: UniTracker = UniTracker(self.collectors)
         register_interval = schedule.every(self.interval_value)
