@@ -4,7 +4,7 @@ from tracker.base_collector import AbstractCollector
 from enum import Enum
 from dataclasses import dataclass
 
-class CoinGeccoCryptoCurrency(str, Enum):
+class CoinGeckoCryptoCurrency(str, Enum):
     BITCOIN = "bitcoin"
     ETHEREUM = "ethereum"
     BINANCE_COIN = "binancecoin"
@@ -18,8 +18,9 @@ class CoinGeccoCryptoCurrency(str, Enum):
 
 @dataclass
 class CoinGeckoCurrencyCollector(AbstractCollector):
+    api_key: str
     base_url = 'https://api.coingecko.com/api/v3/simple/price'
-    cryptos: list[str | CoinGeccoCryptoCurrency]
+    cryptos: list[str | CoinGeckoCryptoCurrency]
     target: Literal['usd', 'rub','eur'] = 'usd'
     name: str = ''
 
@@ -30,5 +31,5 @@ class CoinGeckoCurrencyCollector(AbstractCollector):
         return self.request()
 
     def request(self):
-        response = requests.get(self.base_url, params=[{"vs_currency": self.target, 'ids':','.join(self.cryptos)}])
+        response = requests.get(self.base_url, params={"vs_currencies": self.target, 'ids':','.join(self.cryptos), 'x_cg_demo_api_key': self.api_key})
         return response.json()

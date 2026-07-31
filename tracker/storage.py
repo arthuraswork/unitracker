@@ -17,10 +17,10 @@ class StorageManager:
         """
         try:
             bson_data = json.dumps(data)
-            dtime = datetime.now().isoformat()
+            dtime = datetime.now()
             with cls.conn.cursor() as cursor:
                 cursor.execute(SQL, (collector_name, dtime, bson_data))
-                logger.info(f"Inserted!")
+            logger.info(f"Inserted!")
         except Exception as e:
             logger.error(f"{e}")
 
@@ -49,7 +49,3 @@ class StorageManager:
             logger.info('Connected!')
         except Exception as e:
             logger.info(e)
-
-    @classmethod
-    def select(self, query):
-        ...

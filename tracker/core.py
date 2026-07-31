@@ -8,7 +8,7 @@ class Steps(str, Enum):
     BASE_STEP = 'BaseStep'
     COLLECTING_DATA = 'CollectingData'
     STORAGE_PUTTING = 'StoragePutting'
-    YAHOOITWASGREATE = 'SuccesCollection'
+    SUCCESS_COLLECTION = 'SuccessCollection'
 
 
 
@@ -25,8 +25,8 @@ class UniTracker:
                 step = Steps.STORAGE_PUTTING
                 StorageManager.receive(collector.name, result)
                 step = Steps.YAHOOITWASGREATE
-                logger.info(f"{collector.name}:{str(step)}:*")
+                logger.info(f"{collector.name}:{step.value}:*")
                 
             except Exception as e:
-                logger.error(f"{collector.name}:{str(step)}:{e.__class__.__name__}")
+                logger.error(f"{collector.name}:{step.value}:{e.__class__.__name__}")
 
