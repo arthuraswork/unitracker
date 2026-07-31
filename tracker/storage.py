@@ -49,3 +49,7 @@ class StorageManager:
             logger.info('Connected!')
         except Exception as e:
             logger.info(e)
+
+    @classmethod
+    def select(self, query):
+        ...
