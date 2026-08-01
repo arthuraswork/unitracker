@@ -21,7 +21,11 @@ def register(register_interval: schedule.Job, interval: str) -> schedule.Job:
 class UnitrackScheduler:
 
 
-    def __init__(self, collectors: list[AbstractCollector], interval_value: int, interval: Literal['day', 'hour', 'minutes'], sleep: int= 60):
+    def __init__(self, collectors: list[AbstractCollector], interval_value: int, interval: Literal['day', 'hour', 'minutes'], sleep: int= 60, name: str = ''):
+        if not name:
+            self.name = self.__class__.__name__
+        else: name = name
+
         self.collectors = collectors
         self.interval_value = interval_value
         self.interval = interval
@@ -35,7 +39,7 @@ class UnitrackScheduler:
         unitrack: UniTracker = UniTracker(self.collectors)
         register_interval = schedule.every(self.interval_value)
         register(register_interval, self.interval).do(unitrack.fetch_all)
-        logger.info('UniTracker initialized!')
+        logger.info(f'{self.name} initialized!')
 
 
     def do(self):
