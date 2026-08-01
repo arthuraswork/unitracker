@@ -1,8 +1,7 @@
 from datetime import datetime
 import psycopg2 
-from loguru import logger
 import json
-
+from tracker.logger import log
 class StorageManager:
     conn = None
     @classmethod
@@ -20,9 +19,9 @@ class StorageManager:
             dtime = datetime.now()
             with cls.conn.cursor() as cursor:
                 cursor.execute(SQL, (collector_name, dtime, bson_data))
-            logger.info(f"Inserted!")
+            log.info(f"Inserted!")
         except Exception as e:
-            logger.error(f"{e}")
+            log.error(f"{e}")
 
     @classmethod
     def create_schema(cls):
@@ -37,16 +36,16 @@ class StorageManager:
         try:
             with cls.conn.cursor() as cursor:
                 cursor.execute(SQL)
-                logger.info(f"Table created!")
+                log.info(f"Table created!")
         except Exception as e:
-            logger.error(f"{e}")
+            log.error(f"{e}")
 
     @classmethod
     def connect(cls, dbname: str, user: str, password: str, host='localhost', port='5432', autocommit=True):
         try:
             cls.conn = psycopg2.connect(dbname=dbname, user=user, password=password, host=host, port=port)
             cls.conn.autocommit = autocommit
-            logger.info('Connected!')
+            log.info('Connected!')
         except Exception as e:
-            logger.info(e)
+            log.info(e)
             exit(1)
