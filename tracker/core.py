@@ -24,7 +24,7 @@ class UniTracker:
                 result = collector.collect()
                 step = Steps.STORAGE_PUTTING
                 StorageManager.receive(collector.name, result)
-                step = Steps.STORAGE_PUTTING
+                step = Steps.SUCCESS_COLLECTION
                 logger.info(f"{collector.name}:{step.value}:*")
                 
             except Exception as e:

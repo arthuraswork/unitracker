@@ -21,10 +21,10 @@ def register(register_interval: schedule.Job, interval: str) -> schedule.Job:
 class UnitrackScheduler:
 
 
-    def __init__(self, collectors: list[AbstractCollector], interval_value: int, interval: Literal['day', 'hour', 'minutes'], sleep: int= 60, name: str = ''):
+    def __init__(self, collectors: list[AbstractCollector], interval_value: int, interval: Literal['day', 'hour', 'minutes'], sleep: int= 1, name: str = ''):
         if not name:
             self.name = self.__class__.__name__
-        else: name = name
+        else: self.name = name
 
         self.collectors = collectors
         self.interval_value = interval_value
@@ -36,6 +36,7 @@ class UnitrackScheduler:
             StorageManager.connect(getenv('dbname'), getenv('user'), getenv('password'))
             StorageManager.create_schema()
             logger.info('DB connected!')
+            
         unitrack: UniTracker = UniTracker(self.collectors)
         register_interval = schedule.every(self.interval_value)
         register(register_interval, self.interval).do(unitrack.fetch_all)
@@ -46,5 +47,3 @@ class UnitrackScheduler:
         while True:
             schedule.run_pending()
             time.sleep(self.sleep)
-    
-        

@@ -15,7 +15,8 @@ class ThreadManager:
         max_workers = len(self.schedulers)
         log.info(f"Starting {max_workers} schedulers!")
         with ThreadPoolExecutor(max_workers=max_workers) as exec:
-            for sch in self.schedulers: exec.submit(sch.do)
+            for sch in self.schedulers:
+                exec.submit(sch.do())
             try:
                 while True:
                     time.sleep(1)
