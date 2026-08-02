@@ -2,10 +2,11 @@ from datetime import datetime
 import psycopg2 
 import json
 from tracker.logger import log
+
 class StorageManager:
     conn = None
     @classmethod
-    def receive(cls, collector_name: str, data: dict):
+    def receive(self, collector_name: str, data: dict):
         SQL = """--sql 
         INSERT INTO
             unitrack
@@ -17,14 +18,14 @@ class StorageManager:
         try:
             bson_data = json.dumps(data)
             dtime = datetime.now()
-            with cls.conn.cursor() as cursor:
+            with self.conn.cursor() as cursor:
                 cursor.execute(SQL, (collector_name, dtime, bson_data))
             log.info(f"Inserted!")
         except Exception as e:
             log.error(f"{e}")
 
     @classmethod
-    def create_schema(cls):
+    def create_schema(self):
         SQL = """--sql
         CREATE TABLE IF NOT EXISTS unitrack(
             id SERIAL PRIMARY KEY,
@@ -34,17 +35,17 @@ class StorageManager:
         )
         """
         try:
-            with cls.conn.cursor() as cursor:
+            with self.conn.cursor() as cursor:
                 cursor.execute(SQL)
                 log.info(f"Table created!")
         except Exception as e:
             log.error(f"{e}")
 
     @classmethod
-    def connect(cls, dbname: str, user: str, password: str, host='localhost', port='5432', autocommit=True):
+    def connect(self, dbname: str, user: str, password: str, host='localhost', port='5432', autocommit=True):
         try:
-            cls.conn = psycopg2.connect(dbname=dbname, user=user, password=password, host=host, port=port)
-            cls.conn.autocommit = autocommit
+            self.conn = psycopg2.connect(dbname=dbname, user=user, password=password, host=host, port=port)
+            self.conn.autocommit = autocommit
             log.info('Connected!')
         except Exception as e:
             log.info(e)

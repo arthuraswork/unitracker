@@ -5,7 +5,7 @@ from typing import Literal
 from os import getenv
 from dotenv import load_dotenv
 import time 
-from loguru import logger
+from tracker.logger import log
 import schedule
 
 def register(register_interval: schedule.Job, interval: str) -> schedule.Job:
@@ -30,17 +30,19 @@ class UnitrackScheduler:
         self.interval_value = interval_value
         self.interval = interval
         self.sleep = sleep
-        if not StorageManager.conn:
-            load_dotenv()
-            logger.info('ENV loaded!')
-            StorageManager.connect(getenv('dbname'), getenv('user'), getenv('password'))
-            StorageManager.create_schema()
-            logger.info('DB connected!')
+
+        load_dotenv()
+        log.info('ENV loaded!')
+        self.stor = StorageManager()
+        self.stor.connect(getenv('dbname'), getenv('user'), getenv('password'))
+        self.stor.create_schema()
+
+        log.info('DB connected!')
             
         unitrack: UniTracker = UniTracker(self.collectors)
         register_interval = schedule.every(self.interval_value)
-        register(register_interval, self.interval).do(unitrack.fetch_all)
-        logger.info(f'{self.name} initialized!')
+        register(register_interval, self.interval).do(unitrack.fetch_all, stor=self.stor)
+        log.info(f'{self.name} initialized!')
 
 
     def do(self):

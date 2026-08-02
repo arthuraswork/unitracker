@@ -16,14 +16,14 @@ class Steps(str, Enum):
 class UniTracker:
     collectors: list[AbstractCollector]
 
-    def fetch_all(self):
+    def fetch_all(self, stor):
         step = Steps.BASE_STEP
         for collector in self.collectors:
             step = Steps.COLLECTING_DATA
             try:
                 result = collector.collect()
                 step = Steps.STORAGE_PUTTING
-                StorageManager.receive(collector.name, result)
+                stor.receive(collector.name, result)
                 step = Steps.SUCCESS_COLLECTION
                 logger.info(f"{collector.name}:{step.value}:*")
                 
